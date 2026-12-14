@@ -14,7 +14,7 @@
   "tex": "paper/main.tex",
   "problemSources": [
     {
-      "label": "JAMS 38 (2025) · §7.4.8, printed p. 695",
+      "label": "JAMS · Calegari–Dimitrov–Tang, §7.4.8, p. 695",
       "url": "https://math.uchicago.edu/~fcale/papers/UDC.pdf#page=69"
     },
     {
@@ -23,5 +23,6 @@
     }
   ],
   "verification": "Thirty-three Lean 4.33.1 standard-only probes verify the exact coefficient valuation on the prime progression and the arbitrary-index estimate. Analytic lift, modular transport, and cofinite appendix use the paper proof.",
-  "aiDisclosure": "AI tools materially assisted research, verification, and preparation; no external peer review is claimed."
+  "aiDisclosure": "AI tools materially assisted research, verification, and preparation; no external peer review is claimed.",
+  "zenodoDoi": "10.5281/zenodo.25215986"
 }
