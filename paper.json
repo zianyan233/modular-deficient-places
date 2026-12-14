@@ -1,0 +1,27 @@
+{
+  "title": "Infinitely many finite deficient places for a fixed modular multiplier",
+  "status": "preprint",
+  "authors": [
+    {
+      "name": "Yuanhongde Wang",
+      "orcid": "0009-0002-0915-1481"
+    }
+  ],
+  "date": "2026-12-15",
+  "version": "1.0.0",
+  "license": "MIT",
+  "pdf": "paper/main.pdf",
+  "tex": "paper/main.tex",
+  "problemSources": [
+    {
+      "label": "JAMS 38 (2025) · §7.4.8, printed p. 695",
+      "url": "https://math.uchicago.edu/~fcale/papers/UDC.pdf#page=69"
+    },
+    {
+      "label": "Journal of the American Mathematical Society · Source paper",
+      "url": "https://doi.org/10.1090/jams/1053"
+    }
+  ],
+  "verification": "Thirty-three Lean 4.33.1 standard-only probes verify the exact coefficient valuation on the prime progression and the arbitrary-index estimate. Analytic lift, modular transport, and cofinite appendix use the paper proof.",
+  "aiDisclosure": "AI tools materially assisted research, verification, and preparation; no external peer review is claimed."
+}

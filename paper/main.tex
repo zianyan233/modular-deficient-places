@@ -1,0 +1,433 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath}
+\usepackage{unicode-math}
+\IfFileExists{fonts/lmroman10-regular.otf}{
+\setmainfont{lmroman10-regular.otf}[Path=fonts/,BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,BoldItalicFont=lmroman10-bolditalic.otf]
+\setmathfont{latinmodern-math.otf}[Path=fonts/]
+}{\setmainfont{Latin Modern Roman}\setmathfont{Latin Modern Math}}
+\newenvironment{proof}{\par\noindent\textit{Proof.}\ }{\hfill\rule{.65ex}{.65ex}\par}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\HH}{\mathbb{H}}
+\newcommand{\PSL}{\mathrm{PSL}}
+\newcommand{\Hyp}{{}_2F_1}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\rad}{\operatorname{rad}}
+
+\title{Infinitely many finite deficient places for a fixed modular multiplier}
+\author{Yuanhongde Wang\\
+\small \href{https://orcid.org/0009-0002-0915-1481}{ORCID 0009-0002-0915-1481}}
+\date{15 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Calegari, Dimitrov, and Tang ask whether the deficient-place set of
+a fixed multiplier for \(\PSL_2(\Z)\) is always finite. We give a fixed
+eight-dimensional multiplier and a weight-zero cuspidal form with one
+integer-power rational Fourier component that is \(p\)-adically unbounded
+at every prime \(p>168\) congruent to \(1\) modulo \(42\).
+The multiplier is obtained by taking a symmetric power of a
+two-dimensional hypergeometric construction. An exact coefficient
+count gives the prime progression, and multiplicativity of the
+\(p\)-adic Gauss norm preserves unboundedness under the symmetric
+power. A separate appendix strengthens the finite-place conclusion to
+all primes \(p>42\) for the same component.
+\end{abstract}
+
+\section{The question and the witness}
+
+In \cite[\S7.4.8, p.~695]{CDT}, Calegari, Dimitrov, and Tang
+define deficient places for a fixed representation
+\[
+  \rho:\PSL_2(\Z)\longrightarrow \mathrm{GL}_n(\C).
+\]
+We use only the finite-place part of their definition. A rational prime
+\(p\) belongs to \(\Sigma_{\mathrm{fin}}(\rho)\) if there exist an
+integer weight \(k\), a cuspidal vector-valued modular form \(F\)
+for \(\rho\), and a component \(f\) of \(F\) such that the following
+hold. All components of \(F\) belong to
+\(q^{1/N}\Q[[q^{1/N}]]\) for one positive integer \(N\). The selected
+component is \(f(q)=\sum_{m\geq1} a_m q^m\in q\Q[[q]]\).
+The values \(\lvert a_m\rvert_p\) are unbounded as \(m\) varies, with
+\(\lvert p\rvert_p=p^{-1}\). In particular, finding coefficients with
+denominators divisible by infinitely many different primes would not
+by itself answer the question. We will use the same weight, form, and
+selected component for every prime in the stated set.
+
+\begin{theorem}\label{thm:main}
+There is a representation
+\(\rho:\PSL_2(\Z)\to\mathrm{GL}_8(\C)\) and a weight-zero
+cuspidal vector-valued modular form \(F\) for \(\rho\) with
+\[
+ F_i\in q^{1/42}\Q[[q^{1/42}]]\quad(0\leq i\leq 7),\qquad
+ F_0\in q\Q[[q]] .
+\]
+For every prime \(p>168\) with \(p\equiv1\pmod{42}\), the
+coefficients of \(F_0\) are unbounded in \(\Q_p\).
+Thus \(\Sigma_{\mathrm{fin}}(\rho)\) is infinite.
+\end{theorem}
+
+The use of hypergeometric differential equations, and the occurrence
+of sets of primes with individual \(p\)-adic unboundedness, precede
+this construction. Franc and Mason give the rank-two modular
+change of variable \cite[\S2]{FM14}. Franc, Gannon, and Mason
+establish a general valuation criterion and discuss its consequences
+for rank-two modular forms
+\cite[Lemma~4.1, Theorems~4.2 and 4.11--4.12, and \S5]{FGM18}.
+The step relevant to the question in \cite{CDT} is to exhibit a
+single integer-power \(q\)-component in a vector whose \emph{every}
+component has a rational cuspidal expansion, while retaining
+unboundedness at each fixed prime. We give that step explicitly
+along with the valuation calculation for this example.
+
+\section{A holomorphic hypergeometric pullback}
+
+Let \(q=e^{2\pi i\tau}\), let \(j=j(\tau)=q^{-1}+744+\cdots\)
+be the normalized classical modular function, and put \(J=j/1728\).
+Consider the Gauss differential equation in \(J\) with parameters
+\[
+ a=\frac6{42},\qquad b=\frac1{42},\qquad c=\frac23.
+\]
+Its singularities and pairs of local exponents are
+\[
+\begin{array}{c|c}
+ J&\hbox{exponents}\\ \hline
+ 0 & 0,\ 1/3\\
+ 1 & 0,\ 1/2\\
+ \infty & a,\ b .
+\end{array}
+\]
+Here the local coordinate at infinity is \(1/J\). These are the
+standard Gauss exponent pairs \cite[\S15.10]{DLMF}. None of the
+differences is integral. In particular the corresponding Frobenius
+bases have no logarithmic terms.
+
+In \(\HH\), \(J\) has exact ramification index \(3\) above \(0\)
+and exact ramification index \(2\) above \(1\), and it has no poles.
+This is the quotient map for the classical modular orbifold, with
+elliptic orders \(3\) and \(2\) at the two indicated orbits
+\cite[\S2]{FM14}\cite[\S5]{FGM18}. At a preimage of \(0\) the local
+equation \(J=t^3 u(t)\), \(u(0)\ne0\), turns the local powers \(0,1/3\)
+into \(0,1\), with the power of the unit \(u\) chosen holomorphically
+on a disk. The same holds above \(1\) using \(J-1=t^2 u(t)\).
+Thus every pullback solution extends holomorphically at these points,
+and the corresponding small-loop monodromies are trivial. A loop
+in the complement of the elliptic preimages can be contracted in
+\(\HH\); a compact disk containing the loop and a contraction meets
+only finitely many of the locally finite preimages. The resulting
+meridians therefore account for the possible monodromy. Since each
+one acts trivially, the pullback solutions are single-valued and
+holomorphic on \(\HH\).
+
+Use the following two solutions near the cusp as a basis:
+\begin{align}
+ f_a(\tau)
+   &=j(\tau)^{-a}
+     \Hyp\bigl(a,1+a-c;1+a-b;1728/j(\tau)\bigr), \label{eq:fa}\\
+ f_b(\tau)
+   &=j(\tau)^{-b}
+     \Hyp\bigl(b,1+b-c;1+b-a;1728/j(\tau)\bigr). \label{eq:fb}
+\end{align}
+They are the usual solutions at \(J=\infty\)
+\cite[formulas 15.10.15--15.10.16]{DLMF}, renormalized by constants
+to have leading Fourier coefficient \(1\). More explicitly, put
+\begin{equation}\label{eq:uk}
+  U(q)=qj(q),\qquad K(q)=1728/j(q)=1728q\,U(q)^{-1}.
+\end{equation}
+Then \(j^{-a}=q^a U(q)^{-a}\) near the cusp, with
+\(q^a=e^{2\pi i a\tau}\) and the binomial expansion about \(U(0)=1\);
+similarly for \(b\). The two solutions are independent because their
+leading \(q\)-exponents differ.
+
+Invariance of \(J\) under \(\PSL_2(\Z)\) gives an invertible constant
+matrix for the action of each \(\gamma\) on the two-dimensional
+solution space. With \(F^{(2)}=(f_a,f_b)^{\mathrm t}\), define the
+matrix by
+\[
+    F^{(2)}(\gamma\tau)=\rho_0(\gamma)F^{(2)}(\tau).
+\]
+This equality can first be checked in an ordinary local \(J\)
+coordinate and then continued. Composition and independence of the
+two solutions show that \(\rho_0\) is a representation, not merely
+a projective multiplier. For the translation \(T:\tau\mapsto\tau+1\),
+the displayed basis diagonalizes \(\rho_0(T)\) with eigenvalues
+\(e^{2\pi i a}\) and \(e^{2\pi i b}\).
+
+Take the degree-seven representation \(\rho=\Sym^7\rho_0\),
+in the basis whose coordinate functions form the column
+\begin{equation}\label{eq:sym}
+   F_i=f_a^{\,7-i}f_b^{\,i},\qquad 0\leq i\leq 7 .
+\end{equation}
+It therefore has weight zero and semisimple \(\rho(T)\), as in the
+modular-form convention of \cite[Definition~7.3.1]{CDT}.
+Both \(U\) and \(K/q\) have integer coefficients: this follows from
+\(j=E_4^3/\Delta\), with \(E_4\in1+q\Z[[q]]\) and
+\(\Delta/q=\prod_{m\geq1}(1-q^m)^{24}\in1+q\Z[[q]]\).
+The binomial factors and the hypergeometric series in
+\eqref{eq:fa}--\eqref{eq:fb} have rational coefficients.
+The exact leading exponents in \eqref{eq:sym} are
+\begin{equation}\label{eq:exponents}
+ (7-i)a+ib=1-\frac{5i}{42}\ \geq\ \frac16 .
+\end{equation}
+This proves the rational cuspidal condition with common \(N=42\).
+For \(i=0\) the exponent is \(1\) and every subsequent power of
+\(q\) is integral. The modular group has one cusp; changing its
+representative uses the preceding transformation law and keeps
+the positive cusp orders.
+
+\section{Exact valuation on a prime progression}
+
+The series occurring in \eqref{eq:fa} is
+\begin{equation}\label{eq:H}
+ H(x)=\Hyp(6/42,20/42;47/42;x)=\sum_{n\geq0} b_nx^n,
+ \qquad b_n=\frac{(6/42)_n(20/42)_n}{(47/42)_n\,n!}.
+\end{equation}
+The notation \((d)_n\) denotes the rising factorial.
+
+\begin{lemma}\label{lem:progression}
+Let \(p>168\) be a prime with \(p=42m+1\), and put
+\[
+    d=5m,\qquad
+    n_L=d(1+p+\cdots+p^{L-1})\quad(L\geq1).
+\]
+Then \(v_p(b_{n_L})=-L\), and \(H\) has \(p\)-adic radius of
+convergence at least one.
+\end{lemma}
+
+\begin{proof}
+For \(P=p^s\), \(s\geq1\), let \(r_m(P)\) be the unique root
+in \([0,P)\) of \(42j+m\equiv0\pmod P\), where \(m\) is one of
+\(6,20,47\). Since \(p\equiv1\pmod{42}\), the roots are
+\begin{equation}\label{eq:roots}
+   r_6(P)=\frac{6(P-1)}{42},\qquad
+   r_{20}(P)=\frac{20(P-1)}{42},\qquad
+   r_{47}(P)=\frac{5P-47}{42}.
+\end{equation}
+In the \(n\) integers \(0\leq j<n\), a root class occurs
+\(\lfloor n/P\rfloor+\boldsymbol{1}_{r_m(P)<n\bmod P}\) times.
+The inequality is strict because the last partial block is
+\([0,n\bmod P)\). In \(n!\), the number of factors divisible by
+\(P\) is \(\lfloor n/P\rfloor\). Since \(p\nmid42\), the four
+full-block counts cancel in \eqref{eq:H}. Therefore
+\begin{equation}\label{eq:indicator}
+ v_p(b_n)
+ =\sum_{s\geq1}
+   \left(\boldsymbol{1}_{r_6(p^s)<n\bmod p^s}
+        +\boldsymbol{1}_{r_{20}(p^s)<n\bmod p^s}
+        -\boldsymbol{1}_{r_{47}(p^s)<n\bmod p^s}\right).
+\end{equation}
+For \(p^s>42n+5\) there is no divisible factor, as \(42n+5\)
+is the largest possible linear factor in \eqref{eq:H} for \(n\geq1\).
+In particular the sum has \(O_p(\log(n+1))\) potentially nonzero
+summands when \(n\geq1\), so \(v_p(b_n)\geq-O_p(\log(n+1))\).
+More explicitly, if \(p^{K+1}>42n+47\), then there are at most
+\(K\) contributing levels and each is at least \(-1\), so
+\(v_p(b_n)\geq-K\). This also holds for \(n=0\).
+With \(v_p(p)=1\) and \(|b_n|_p=p^{-v_p(b_n)}\), taking
+\(K=\lfloor\log_p(42n+47)\rfloor\) gives
+\(|b_n|_p\leq42n+47\), which implies the asserted radius.
+
+For \(s\leq L\), the remainder of \(n_L\) modulo \(P=p^s\)
+has \(s\) copies of \(d\) in base \(p\), since \(0<d<p\).
+Writing \(M_s=(p^s-1)/42=m(1+p+\cdots+p^{s-1})\), this remainder
+is \(5M_s\). The roots are \(6M_s,20M_s,5M_s-1\); hence only
+the denominator indicator is one. For \(s>L\), the remainder is
+\(n_L=5M_L\), since \(n_L<p^L<p^s\). The integer sequence \(M_s\)
+is strictly increasing, so \(5M_L\leq5M_s-1\), and all three
+indicators are zero. Therefore \(v_p(b_{n_L})=-L\).
+\end{proof}
+
+\section{Transfer to the fixed integer-power component}
+
+\begin{lemma}\label{lem:gauss}
+Let \(G(x)\in\Q_p[[x]]\) have \(p\)-adic radius of convergence at
+least one. If its coefficients are unbounded, then those of
+\(G(x)^d\) are unbounded for every positive integer \(d\).
+\end{lemma}
+
+\begin{proof}
+For a series \(A=\sum a_i x^i\) of radius at least one and for
+real \(0<r<1\), define
+\(\|A\|_r=\max_i |a_i|_p r^i\); the weighted coefficients tend to
+zero. This norm is multiplicative. For two nonzero series take the
+least maximizing indices \(i,j\) in the two factors. In degree
+\(i+j\), every other split uses an index smaller than \(i\) in
+the first factor or smaller than \(j\) in the second. The
+corresponding product has strictly smaller weighted size. Thus
+the ultrametric gives a coefficient of weighted size equal to
+the product of the two maxima. The reverse inequality holds
+coefficientwise. If the coefficients of \(G\) are unbounded,
+\(\|G\|_r\to\infty\) as \(r\uparrow1\), by first testing any fixed
+coefficient and then increasing \(r\). Hence
+\(\|G^d\|_r=\|G\|_r^d\) is unbounded as well. Bounded coefficients of
+\(G^d\) would give a uniform upper bound on all these norms.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Keep the modular construction \eqref{eq:sym} fixed, and fix a
+prime \(p\) of Lemma~\ref{lem:progression}. The first Fourier branch
+is \(f_a=q^{1/7}G(q)\), where
+\begin{equation}\label{eq:G}
+    G(q)=U(q)^{-1/7}H(K(q)),\qquad F_0(q)=qG(q)^7 .
+\end{equation}
+Both \(U^{1/7}\) and \(U^{-1/7}\) belong to \(1+q\Z_p[[q]]\):
+for an exponent in \(\Z_p\) its binomial coefficients are in
+\(\Z_p\), by continuity of each binomial polynomial and density
+of the nonnegative integers. Also, \(K\) has a compositional
+inverse in \(x\Z_p[[x]]\), since its leading coefficient \(1728\)
+is a unit in \(\Z_p\); this follows recursively in increasing
+degree. Multiplication by an integral series and composition with
+an integral series of zero constant term preserve bounded
+coefficients, since each output coefficient is a finite sum
+of integral multiples of input coefficients. The inverse
+operations therefore show that bounded coefficients of \(G\)
+would imply bounded coefficients of \(H\), which is false
+by Lemma~\ref{lem:progression}.
+
+For the radius calculation, the same finite-sum estimates bound
+the size of each coefficient in degree \(n\) by the maximum of the
+input coefficient sizes in degrees at most \(n\). The logarithmic
+valuation bound for \(H\) gives polynomial growth for these
+maxima. Thus \(G\) has radius at least one. By
+Lemma~\ref{lem:gauss}, \(G^7\) has unbounded coefficients at this
+\(p\). The initial factor \(q\) in \eqref{eq:G} only shifts their
+indices. This proves the valuation assertion in
+Theorem~\ref{thm:main}; the modular and rational conditions
+follow from \eqref{eq:sym}--\eqref{eq:exponents}. Dirichlet's
+theorem gives infinitely many primes in the progression.
+\end{proof}
+
+\paragraph{Verification scope.}
+Lean 4.33.1 checked the exact valuation at the repeated-digit witness \(5m\) of
+Lemma~\ref{lem:progression}, and the arbitrary-index valuation
+bound when \(p^{K+1}>42n+47\). All 33 axiom probes passed with pinned Mathlib.
+An independent exact Python check passed on finite samples. The analytic lift, Gauss-norm
+transfer, appendix, and full theorem are not formalized.
+
+\paragraph{AI-use disclosure.}
+AI tools substantially assisted the research, verification materials,
+and mathematical review. This preprint has not undergone external
+peer review.
+
+\appendix
+\section{A separate all-large-prime refinement}\label{app:cofinite}
+
+The earlier argument uses only one arithmetic progression.
+For completeness, the same witness in \eqref{eq:G} admits the
+following strengthening. The proof replaces only the arithmetic
+subsequence, not the form or the multiplier.
+
+\begin{corollary}\label{cor:cofinite}
+For the same \(\rho\) and the same component \(F_0\) as in
+Theorem~\ref{thm:main}, every rational prime \(p>42\) belongs to
+\(\Sigma_{\mathrm{fin}}(\rho)\).
+\end{corollary}
+
+\begin{proof}
+Fix a prime \(p>42\), let \(M=\ord_{42}(p)\), and set
+\[
+  d=\lfloor p/7\rfloor,\qquad
+  N_L=d\,p^{M-1}\sum_{i=0}^{L-1}p^{iM}.
+\]
+The roots \(r_m(P)\) are now defined by their congruences as in
+Lemma~\ref{lem:progression}, for each \(P=p^s\). The counting
+formula \eqref{eq:indicator}, with these roots, remains true:
+it only requires \(p\nmid42\).
+
+If \(s=hM\leq LM\), then \(P\equiv1\pmod{42}\), so
+\eqref{eq:roots} applies. The remainder modulo \(P\) is \(N_h\),
+and
+\[
+ \frac{N_h}{P}=\frac{d}{p}
+        \frac{1-P^{-1}}{1-p^{-M}}.
+\]
+It is greater than \(5/42\), since
+\(d>p/7-1>5p/42\) and the second fraction is at least one.
+On the other hand \(p-7d\geq1\geq p^{1-M}\), so
+\(d/[p(1-p^{-M})]\leq1/7\). Thus
+\[
+ \frac{r_{47}(P)}{P}<\frac{N_h}{P}
+       \leq \frac{1-P^{-1}}7=\frac{r_6(P)}{P}
+       <\frac{r_{20}(P)}{P}.
+\]
+The equality allowed at the first numerator root creates no
+numerator contribution, because the indicator in
+\eqref{eq:indicator} is strict. These are exactly \(L\)
+levels with contribution \(-1\).
+
+At every other level let \(h=\min(L,\lfloor s/M\rfloor)\).
+If \(h=0\), the remainder is zero. If \(h\geq1\), then
+\(s-hM\geq1\) and the remainder is \(N_h\), whose ratio to
+\(P\) is at most \(1/(7p)\) by the earlier bound on
+\(N_h/p^{hM}\). In this case \(P\geq p^2\). For each
+\(m\in\{6,20,47\}\), select \(u\in\{1,\ldots,41\}\)
+such that \(uP\equiv m\pmod{42}\); then
+\(r_m(P)=(uP-m)/42\) lies in \([0,P)\). Its ratio to \(P\)
+satisfies
+\[
+ \frac{r_m(P)}{P}
+ \geq\frac{1-47/P}{42}
+ \geq\frac{1-47/43^2}{42}
+ >\frac1{7\cdot43}\geq\frac1{7p}.
+\]
+Thus none of the other levels contributes, including all levels
+beyond \(LM\). Hence \(v_p(b_{N_L})=-L\).
+The logarithmic valuation bound still follows from
+\eqref{eq:indicator}, and both \(1728\) and \(7\) are units for
+\(p>42\). The unchanged transfer in \eqref{eq:G} and
+Lemma~\ref{lem:gauss} complete the proof.
+\end{proof}
+
+The unboundedness of \(H\) for these primes also follows from
+Franc, Gannon, and Mason \cite[Lemma~4.1 and Theorem~4.12]{FGM18}:
+shift the lower parameter \(47/42\) to \(5/42\) by their
+contiguity lemma. The latter parameter is strictly smaller
+than both upper parameters, and the sufficient cutoff in their
+proof is \(42\). The elementary calculation above gives the
+exact negative valuations for the unshifted series directly.
+
+\begin{thebibliography}{9}
+
+\bibitem{CDT}
+F.~Calegari, V.~Dimitrov, and Y.~Tang,
+\emph{The unbounded denominators conjecture},
+J. Amer. Math. Soc. \textbf{38} (2025), 627--702.
+\href{https://doi.org/10.1090/jams/1053}{DOI 10.1090/jams/1053}.
+\href{https://math.uchicago.edu/~fcale/papers/UDC.pdf\#page=69}
+     {Publisher offprint, \S7.4.8, printed p.~695}.
+
+\bibitem{FGM18}
+C.~Franc, T.~Gannon, and G.~Mason,
+\emph{On unbounded denominators and hypergeometric series},
+J. Number Theory \textbf{192} (2018), 197--220.
+\href{https://doi.org/10.1016/j.jnt.2018.04.009}
+     {DOI 10.1016/j.jnt.2018.04.009};
+\href{https://arxiv.org/abs/1708.04213}{arXiv:1708.04213}.
+
+\bibitem{FM14}
+C.~Franc and G.~Mason,
+\emph{Fourier coefficients of vector-valued modular forms of dimension \(2\)},
+Canad. Math. Bull. \textbf{57} (2014), 485--494.
+\href{https://doi.org/10.4153/CMB-2014-007-3}
+     {DOI 10.4153/CMB-2014-007-3};
+\href{https://arxiv.org/abs/1304.4288}{arXiv:1304.4288}.
+
+\bibitem{DLMF}
+NIST Digital Library of Mathematical Functions,
+\emph{Hypergeometric Differential Equation},
+\href{https://dlmf.nist.gov/15.10}{\S15.10}.
+
+\end{thebibliography}
+\end{document}
